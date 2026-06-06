@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #E53E3E;
+  --color-brand-red-hover: #C53030;
+  --color-brand-yellow: #ECC94B;
+  --color-brand-yellow-hover: #D69E2E;
+  --color-brand-blue: #4299E1;
+  --color-brand-blue-hover: #3182CE;
+  --color-brand-navy: #1A202C;
+  --color-brand-navy-hover: #2D3748;
+  --color-brand-cream: #FDFBF7;
+  --color-brand-green: #48BB78;
+  --color-brand-green-hover: #38A169;
+
+  --animate-wiggle: wiggle 1.2s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-bounce-gentle: bounce-gentle 2.5s ease-in-out infinite;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-blob-float-1: blob-float 15s infinite alternate ease-in-out;
+  --animate-blob-float-2: blob-float 20s infinite alternate-reverse ease-in-out;
+  --animate-float-icon: float-icon 5s infinite ease-in-out;
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.04); }
+  }
+  @keyframes bounce-gentle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+  }
+  @keyframes blob-float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.08); }
+    66% { transform: translate(-20px, 20px) scale(0.96); }
+  }
+  @keyframes float-icon {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(6deg); }
+  }
+}
+
+:root {
+  --background: #FDFBF7; /* brand-cream */
+  --foreground: #1A202C; /* brand-navy */
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Custom Scrollbar for modern touch */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #F5EFEB;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E0;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A0AEC0;
+}
+
+/* Smooth selection colors */
+::selection {
+  background-color: #ECC94B;
+  color: #1A202C;
+}
+
+/* Text glow effect helper */
+.text-glow {
+  text-shadow: 0 0 12px rgba(236, 201, 75, 0.4);
+}
+.red-glow {
+  box-shadow: 0 0 15px rgba(229, 62, 62, 0.35);
+}
+.yellow-glow {
+  box-shadow: 0 0 15px rgba(236, 201, 75, 0.35);
+}
+.blue-glow {
+  box-shadow: 0 0 15px rgba(66, 153, 225, 0.35);
+}
+
+/* Glassmorphism overlays */
+.glass-panel {
+  backdrop-filter: blur(12px) saturate(180%);
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.glass-panel-dark {
+  backdrop-filter: blur(12px) saturate(180%);
+  background-color: rgba(26, 32, 44, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Image Card hover zoom transitions */
+.image-zoom-hover {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+
+/* Spotlight background mouse following container */
+.spotlight-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(236, 201, 75, 0.08), transparent 40%);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.5s ease;
+}
+
